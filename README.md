@@ -1,10 +1,8 @@
 # The Lighthouse Keeper's Cat
 
-<!-- make.fun: owner/repo below are placeholders until the GitHub repo is created
-     at submission time; update all three badges and the About website/topics then. -->
-[![make.fun — competition](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmake.fun%2Fapi%2Fbadges%2Fcompetition%2FRizkiMulyadi18%2Flighthouse-keepers-cat&query=%24.label&label=make.fun%20competition&color=6C4CF1)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
-[![make.fun — status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmake.fun%2Fapi%2Fbadges%2Fstatus%2FRizkiMulyadi18%2Flighthouse-keepers-cat&query=%24.label&label=make.fun%20status&color=6C4CF1)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
-[![make.fun — author](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmake.fun%2Fapi%2Fbadges%2Fauthor%2FRizkiMulyadi18%2Flighthouse-keepers-cat&query=%24.label&label=make.fun%20author&color=6C4CF1)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/RizkiMulyadi18/lighthouse-keepers-cat/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/RizkiMulyadi18/lighthouse-keepers-cat/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
 A tiny point and click game, drawn and coded by hand in plain JavaScript and
 Canvas 2D — no libraries, no build step, no network. One cozy night scene at a
