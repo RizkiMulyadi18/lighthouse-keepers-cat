@@ -1,0 +1,1 @@
+{"description":"The Lighthouse Keeper's Cat — a cozy one-scene point and click game for make.fun's point and click bounty. Static files, no build step, no dependencies.","engines":{"node":">=22.18"},"license":"MIT","name":"lighthouse-keepers-cat","private":true,"scripts":{"hand-in":"node main.ts","serve":"node serve.ts"},"type":"module","version":"1.0.0"}
