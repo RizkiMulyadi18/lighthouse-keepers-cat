@@ -11,7 +11,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +25,21 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+
+// Fallback for a checkout whose screenshots/ holds no image (a host that stores text
+// only cannot hold the JPEGs themselves): screenshots-b64/ carries each screenshot
+// base64-encoded, and any missing one is decoded here, byte for byte, mode 0644.
+const outShots = join(out, 'screenshots');
+const hasImage = readdirSync(outShots).some((name) => /\.(png|jpe?g)$/i.test(name));
+if (!hasImage && existsSync(join(here, 'screenshots-b64'))) {
+  for (const name of readdirSync(join(here, 'screenshots-b64')).sort()) {
+    if (!name.endsWith('.b64')) continue;
+    const encoded = readFileSync(join(here, 'screenshots-b64', name), 'utf8').replace(/\s+/g, '');
+    const target = join(outShots, name.slice(0, -'.b64'.length));
+    writeFileSync(target, Buffer.from(encoded, 'base64'));
+    chmodSync(target, 0o644);
+  }
+}
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game

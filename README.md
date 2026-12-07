@@ -38,6 +38,10 @@ the end.
   (state and puzzle logic, the canvas painter, pointer input, staged scenes).
 - `screenshots/` — four staged frames of the game (`?shot=start|mid|lamp|end`),
   the first by name is the cover.
+
+- `screenshots-b64/` — the same four frames base64-encoded, for hosts that store
+  text only; when `screenshots/` itself holds no image, `main.ts` decodes these
+  into the output, byte for byte.
 - `serve.ts` — a tiny local server for trying the game in a browser.
 - `shots.json` — the screenshot scenes, in order.
 
